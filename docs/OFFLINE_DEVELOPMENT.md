@@ -22,10 +22,10 @@ pnpm exec tsx scripts/counter-offline-dev.ts serve "$counter_offline_dir"
 
 ## 백업과 복원 확인
 
-로그인한 화면에서 **백업 내려받기**를 누릅니다. 같은 개발판에서 내보낸 파일로 검증하며, 복원은 새 폴더에 만듭니다. 아래의 백업 파일 경로를 다운로드한 파일로 바꾸고 복원본에서 사용할 PIN을 터미널에 직접 입력합니다.
+로그인한 화면에서 **백업 내려받기**를 누릅니다. 같은 개발판에서 내보낸 파일로 검증하며, 복원은 새 폴더에 만듭니다. 브라우저의 기본 다운로드 파일 이름은 `counter-offline.backup`입니다. 다른 위치에 저장했거나 브라우저가 이름을 바꿨다면 아래 경로를 실제 파일 경로로 바꾸고 복원본에서 사용할 PIN을 터미널에 직접 입력합니다.
 
 ```sh
-counter_offline_backup="$HOME/Downloads/풍경카운터-장부-백업.counter"
+counter_offline_backup="$HOME/Downloads/counter-offline.backup"
 counter_offline_restored="$HOME/counter-offline-restored"
 printf '복원본 PIN: '
 IFS= read -r -s counter_offline_pin
