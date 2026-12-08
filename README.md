@@ -1,5 +1,7 @@
 # 풍경카운터 오프라인
 
+[English README](README.en.md) · [50초 데모: 접수부터 장부 복원까지](https://raw.githubusercontent.com/gkdrhd1616/PungyeongCounter-Offline-OSS/main/docs/media/offline-demo.webm)
+
 세탁소의 접수·번호택·완성·출고와 미수 장부를 한 PC에서 시험할 수 있는 **오프라인 소스 미리보기**입니다. 처음 의존성을 받은 뒤에는 서버 연결 없이 로컬 브라우저에서 작동합니다. 실제 결제 대신 현금이 들어왔다고 가정해 장부에 기록합니다.
 
 | 이 판에서 할 수 있는 것 | 들어 있지 않은 것 |
