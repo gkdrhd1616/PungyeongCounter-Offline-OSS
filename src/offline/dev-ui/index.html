@@ -1,0 +1,155 @@
+<!--
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+-->
+
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>풍경카운터 · 오프라인 개발판</title>
+  <link rel="stylesheet" href="/offline-app.css">
+  <script src="/offline-app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="bar-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">풍</span><span>풍경카운터</span></div>
+      <span class="edition">오프라인 개발판</span>
+      <button type="button" id="logout" class="header-button" hidden>로그아웃</button>
+    </div>
+  </header>
+  <main class="shell">
+    <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+    <section class="login-layout" id="login-view" aria-labelledby="login-title">
+      <div class="login-copy">
+        <h1 id="login-title">로컬 카운터 로그인</h1>
+        <p>합성 자료로 접수부터 출고까지 확인하는 개발판입니다.</p>
+      </div>
+      <form id="login-form" class="panel login-form">
+        <label for="pin">직원 PIN</label>
+        <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password"
+          pattern="[0-9]{4,12}" minlength="4" maxlength="12" required>
+        <button class="primary" type="submit">로그인</button>
+      </form>
+    </section>
+    <div id="workspace" hidden>
+      <nav class="views" aria-label="카운터 업무">
+        <button type="button" data-view="intake" aria-current="page">접수</button>
+        <button type="button" data-view="garment">번호택 · 완성 · 출고</button>
+        <button type="button" data-view="payment">현금 수납</button>
+        <button type="button" id="backup" class="backup">장부 백업</button>
+      </nav>
+      <section class="view" data-panel="intake" aria-labelledby="intake-title">
+        <div class="view-heading">
+          <h1 id="intake-title" tabindex="-1">새 접수</h1>
+        </div>
+        <div class="work-grid">
+          <form id="intake-form" class="panel">
+            <h2>고객과 품목</h2>
+            <label for="customer">고객 표시 이름</label>
+            <input id="customer" name="customer" maxlength="100" placeholder="합성 고객" autocomplete="off" required>
+            <label class="check"><input id="no-phone" name="noPhone" type="checkbox" required> 연락처 없음 확인</label>
+            <fieldset>
+              <legend>품목과 번호택</legend>
+              <div id="items" class="items"></div>
+              <button type="button" id="add-item" class="subtle">+ 품목 추가</button>
+            </fieldset>
+            <button type="submit" class="primary">접수 저장</button>
+          </form>
+          <section class="panel side" aria-labelledby="saved-title">
+            <h2 id="saved-title">저장한 접수</h2>
+            <p id="intake-summary" class="muted">접수를 저장하면 배정된 번호택을 확인할 수 있습니다.</p>
+            <ul id="saved-tags" class="tag-list" hidden></ul>
+            <button type="button" id="intake-payment" class="subtle" hidden>이 접수의 수납 보기</button>
+          </section>
+        </div>
+      </section>
+      <section class="view" data-panel="garment" aria-labelledby="garment-title" hidden>
+        <div class="view-heading"><h1 id="garment-title" tabindex="-1">번호택으로 찾기</h1></div>
+        <form id="garment-form" class="panel lookup">
+          <label for="tag">번호택</label>
+          <div class="input-row">
+            <input id="tag" name="tag" pattern="[0-9]{2}-[0-9]{3}" maxlength="6" placeholder="04-101" required>
+            <button class="primary" type="submit">조회</button>
+          </div>
+        </form>
+        <section class="panel garment-result" id="garment-result" aria-labelledby="garment-name" hidden>
+          <div><p class="tag" id="garment-tag"></p><h2 id="garment-name"></h2></div>
+          <dl class="facts">
+            <div><dt>작업</dt><dd id="garment-work"></dd></div>
+            <div><dt>인도</dt><dd id="garment-custody"></dd></div>
+          </dl>
+          <div class="button-row">
+            <button type="button" class="primary" id="complete">완성 처리</button>
+            <button type="button" class="primary" id="handoff">출고 처리</button>
+            <button type="button" class="subtle" id="garment-payment">이 접수의 수납 보기</button>
+          </div>
+        </section>
+        <section class="panel garment-result price-panel" id="price-panel" aria-labelledby="price-title" hidden>
+          <h2 id="price-title">미정 금액 확정</h2>
+          <form id="price-form">
+            <label for="new-price">확정할 금액 (원)</label>
+            <input id="new-price" type="text" inputmode="numeric" pattern="0|[1-9][0-9]{0,7}" maxlength="8" required>
+            <label for="price-reason">확정 사유</label>
+            <textarea id="price-reason" rows="2" maxlength="500" required></textarea>
+            <p id="price-preview" class="muted" hidden></p>
+            <div class="button-row">
+              <button type="submit" class="subtle">금액 미리 보기</button>
+              <button type="button" class="primary" id="price-save" hidden>확정 저장</button>
+            </div>
+          </form>
+        </section>
+      </section>
+      <section class="view" data-panel="payment" aria-labelledby="payment-title" hidden>
+        <div class="view-heading"><h1 id="payment-title" tabindex="-1">현금 수납</h1></div>
+        <form id="payment-lookup" class="panel lookup">
+          <label for="payment-tag">접수 품목의 번호택</label>
+          <div class="input-row">
+            <input id="payment-tag" name="tag" pattern="[0-9]{2}-[0-9]{3}" maxlength="6" placeholder="04-101" required>
+            <button class="primary" type="submit">장부 조회</button>
+          </div>
+        </form>
+        <div id="payment-result" class="work-grid payment-result" hidden>
+          <section class="panel" aria-labelledby="ledger-title">
+            <h2 id="ledger-title">접수 장부</h2>
+            <p id="ledger-intake" class="muted"></p>
+            <dl class="facts totals">
+              <div><dt>청구액</dt><dd id="total-won"></dd></div>
+              <div><dt>받은 금액</dt><dd id="received-won"></dd></div>
+              <div><dt>미수</dt><dd id="balance-won"></dd></div>
+            </dl>
+            <ul id="receipt-list" class="receipt-list" hidden></ul>
+          </section>
+          <section class="panel side" aria-labelledby="cash-title">
+            <h2 id="cash-title">받은 현금 기록</h2>
+            <p class="muted" id="payment-blocked" hidden></p>
+            <form id="cash-form">
+              <label for="cash">받은 금액 (원)</label>
+              <input id="cash" name="cash" type="text" inputmode="numeric" pattern="[1-9][0-9]{0,15}" maxlength="16" required>
+              <label class="check"><input id="actual-cash" type="checkbox" required> 현금을 실제로 받았습니다.</label>
+              <label class="check" id="first-record-label" hidden>
+                <input id="first-record" type="checkbox"> 이 접수의 이전 수납·취소·환불 중 아직 기록하지 않은 내역이 없습니다.
+              </label>
+              <label for="legacy-reason" id="legacy-reason-label" hidden>이전 장부와 다른 이유</label>
+              <textarea id="legacy-reason" rows="2" hidden></textarea>
+              <button type="submit" class="primary">현금 수납 저장</button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+  <template id="item-template">
+    <div class="item-row">
+      <label>품목 <select name="catalog" required></select></label>
+      <label>세탁 방법 <select name="method" required></select></label>
+      <label>번호택 <input name="tag" pattern="[0-9]{2}-[0-9]{3}" maxlength="6" placeholder="04-101" required></label>
+      <label class="check"><input name="deferred" type="checkbox"> 금액 미정 · 후불</label>
+      <button type="button" data-remove class="subtle remove">삭제</button>
+    </div>
+  </template>
+</body>
+</html>

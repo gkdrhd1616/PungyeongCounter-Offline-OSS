@@ -1,0 +1,26 @@
+{
+  "name": "pungyeong-counter-offline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.19.0",
+  "engines": {
+    "node": ">=24.22.1 <25"
+  },
+  "scripts": {
+    "counter": "tsx scripts/counter-offline-dev.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.5",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "tsx": "4.23.12",
+    "typescript": "5.9.3",
+    "vitest": "4.1.10",
+    "@types/node": "26.2.0"
+  },
+  "license": "MPL-2.0"
+}

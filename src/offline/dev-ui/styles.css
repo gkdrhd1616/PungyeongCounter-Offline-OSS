@@ -1,0 +1,110 @@
+/*
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+*/
+
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: #192925;
+  background: #f5f4ef;
+  --pine: #16443a;
+  --muted: #52645d;
+  --line: #dce2d8;
+  --paper: #fff;
+  --tint: #edf3ec;
+  --radius: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; }
+button, input, select, textarea { font: inherit; }
+button, input, select, textarea { min-height: 44px; border-radius: 8px; }
+button { padding: 0.58rem 1rem; cursor: pointer; font-weight: 670; }
+button:disabled { opacity: 0.55; cursor: default; }
+:focus-visible { outline: 3px solid #a94a29; outline-offset: 3px; }
+input, select, textarea {
+  width: 100%;
+  border: 1px solid #9caca3;
+  padding: 0.52rem 0.65rem;
+  background: var(--paper);
+  color: inherit;
+}
+input[type="checkbox"] { width: 18px; min-height: 18px; margin: 0; accent-color: var(--pine); flex: 0 0 auto; }
+label, legend { font-size: 0.92rem; font-weight: 650; }
+form > input, form > select, form > textarea { margin-top: 6px; margin-bottom: 16px; }
+fieldset { border: 0; padding: 0; margin: 22px 0; min-width: 0; }
+legend { margin-bottom: 8px; }
+h1, h2, p { margin-top: 0; }
+h1 { font-size: clamp(1.65rem, 4vw, 2.45rem); letter-spacing: -0.06em; line-height: 1.1; margin-bottom: 0; }
+h2 { font-size: 1.13rem; letter-spacing: -0.04em; margin-bottom: 1rem; }
+
+.topbar { background: var(--pine); color: white; }
+.bar-inner, .shell { width: min(100% - 2rem, 1180px); margin-inline: auto; }
+.bar-inner { min-height: 66px; display: flex; gap: 14px; align-items: center; }
+.brand { display: flex; gap: 9px; align-items: center; font-weight: 830; letter-spacing: -0.04em; white-space: nowrap; }
+.brand-icon {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  background: #dae9d4; color: #21453a; font-weight: 850; font-size: 0.92rem;
+}
+.edition { font-size: 0.85rem; color: #d2e2d5; }
+.header-button { margin-inline-start: auto; color: #fff; background: transparent; border: 1px solid #80a696; }
+.shell { padding: 34px 0 54px; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1rem, 3vw, 1.5rem); min-width: 0; }
+.side { background: #fbfcf8; }
+.muted { color: var(--muted); line-height: 1.55; }
+.check { display: flex; align-items: center; gap: 9px; min-height: 36px; line-height: 1.5; }
+.primary { background: var(--pine); color: #fff; border: 1px solid var(--pine); }
+.primary:hover:not(:disabled) { background: #235c4e; }
+.subtle { background: white; color: var(--pine); border: 1px solid #a3b4a6; }
+.subtle:hover:not(:disabled) { background: var(--tint); }
+.notice { margin: 0 0 20px; padding: 13px 18px; border: 1px solid #a2bba1; border-radius: 10px; background: #eef5ea; color: #183e30; }
+.notice.error { background: #fff0e9; border-color: #d5a08f; color: #712d1e; }
+
+.login-layout { margin: clamp(2rem, 9vw, 8rem) auto 0; max-width: 720px; display: grid; grid-template-columns: 1fr minmax(230px, 0.75fr); gap: 24px; align-items: center; }
+.login-copy p { margin: 1rem 0 0; color: var(--muted); line-height: 1.6; }
+.login-form .primary { width: 100%; }
+.views { display: flex; flex-wrap: wrap; gap: 6px; padding: 5px; background: #e7ebe0; border: 1px solid #d9e0d4; border-radius: 12px; margin-bottom: 26px; }
+.views button { border: 1px solid transparent; background: transparent; color: var(--pine); }
+.views button[aria-current="page"] { background: white; border-color: #d2ddcf; }
+.views .backup { margin-inline-start: auto; background: #dbe7d8; }
+.view-heading { margin-bottom: 18px; }
+.work-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.items { display: grid; gap: 8px; margin-bottom: 8px; }
+.item-row { display: grid; grid-template-columns: minmax(120px, 1.2fr) minmax(95px, 1fr) minmax(92px, 0.8fr); gap: 8px; padding: 10px; background: #f7f9f4; border: 1px solid var(--line); border-radius: 10px; }
+.item-row label:not(.check) > input, .item-row label > select { margin-top: 5px; }
+.item-row .check { grid-column: span 2; }
+.item-row .remove { justify-self: end; min-height: 36px; padding: 4px 10px; }
+.tag-list, .receipt-list { list-style: none; display: grid; gap: 7px; padding: 0; margin: 0 0 1rem; }
+.tag-list button { width: 100%; background: white; border: 1px solid var(--line); color: var(--pine); text-align: left; }
+.tag-list button:hover { background: var(--tint); }
+.receipt-list li { border-top: 1px solid var(--line); padding-top: 7px; display: flex; justify-content: space-between; gap: 8px; }
+.lookup { max-width: 620px; margin-bottom: 16px; }
+.input-row, .button-row { display: flex; gap: 8px; }
+.input-row { margin-top: 7px; }
+.input-row button { flex: 0 0 auto; }
+.button-row { flex-wrap: wrap; margin-top: 16px; }
+.garment-result { max-width: 620px; }
+.price-panel { margin-top: 16px; }
+.tag { display: inline-block; padding: 5px 9px; margin: 0 0 8px; border-radius: 6px; background: #e1ecdd; color: var(--pine); font: 700 0.8rem ui-monospace, monospace; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.facts div { min-width: 0; background: #f3f6f1; padding: 10px; border-radius: 8px; }
+.facts dt { color: var(--muted); font-size: 0.82rem; }
+.facts dd { margin: 3px 0 0; font-size: 1rem; font-weight: 740; overflow-wrap: anywhere; }
+.totals { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 16px; }
+#cash-form .primary { margin-top: 12px; }
+#legacy-reason-label { display: block; margin-top: 10px; }
+
+@media (max-width: 770px) {
+  .work-grid, .login-layout { grid-template-columns: 1fr; }
+  .login-layout { max-width: 420px; }
+}
+@media (max-width: 430px) {
+  .shell { padding-top: 18px; }
+  .views { margin-bottom: 18px; }
+  .views .backup { margin-inline-start: 0; }
+  .item-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .item-row .check { grid-column: span 1; align-self: end; min-height: 44px; }
+}
